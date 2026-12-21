@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'sha256-ESM/eA/x/ZrLNIGbDpYvz4lWZg7UnMgaJB0bU4C4eXs='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Invoice | Honest Home Cleaning</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#fbf7f1;--warm:#f3ebe0;--ink:#24323a;--soft:#5b6870;--deep:#1f3a4a;--clay:#c8714c;--line:#e6dccd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--warm);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2{font-family:Outfit,sans-serif;font-weight:600;color:var(--deep);margin:0}
+.help{max-width:820px;margin:0 auto;padding:18px 16px 0;font-size:15px;color:var(--soft)}
+.help b{color:var(--ink)}
+.sheet{max-width:820px;margin:14px auto 24px;background:#fff;border-radius:18px;padding:28px 24px;box-shadow:0 10px 30px rgba(31,58,74,.1)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;border-bottom:4px solid var(--deep);padding-bottom:16px}
+.head h1{font-size:28px}.head .sl{color:var(--clay);font-weight:700}
+.title{text-align:right}.title h2{font-size:30px;letter-spacing:.02em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin:20px 0}
+label{display:block;font-size:13px;font-weight:700;color:var(--soft);margin:8px 0 2px}
+input,select,textarea{width:100%;font:16px "Nunito Sans",sans-serif;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fffdf9}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--clay);border-color:var(--clay)}
+h3{font:600 17px Outfit,sans-serif;color:var(--deep);margin:0 0 4px}
+.line{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:4px 10px;align-items:end}
+.line .wide{grid-column:1/-1}
+.amt{font:600 18px Outfit,sans-serif;color:var(--deep);padding:9px 0}
+.rm{background:none;border:0;color:var(--clay);font-weight:700;cursor:pointer;min-height:44px;text-align:left;padding:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:0;background:var(--clay);color:#fff;font:700 16px "Nunito Sans",sans-serif;cursor:pointer}
+.btn.alt{background:var(--deep)}.btn.ghost{background:transparent;color:var(--deep);border:2px solid var(--deep)}
+.total{display:flex;justify-content:flex-end;gap:16px;align-items:baseline;margin-top:16px;border-top:2px solid var(--line);padding-top:14px}
+.total b{font:600 30px Outfit,sans-serif;color:var(--deep)}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+.bar{max-width:820px;margin:0 auto 40px;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px}
+@media print{
+  body{background:#fff}.help,.bar,.rm,#add{display:none!important}
+  .sheet{box-shadow:none;margin:0;padding:0;max-width:none}
+  input,select,textarea{border:0;padding:0;background:none;appearance:none;-webkit-appearance:none}
+  .line{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="help"><b>How to use:</b> fill in the boxes, tap <b>Save as PDF</b>, then send the PDF to the plan manager or client. Your business details and bank details are remembered on this phone only.</div>
+
+<div class="sheet">
+  <div class="head">
+    <div><h1>Honest Home Cleaning</h1><div class="sl">Dani does it right</div></div>
+    <div class="title"><h2>TAX INVOICE</h2></div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>From</h3>
+      <label for="bizName">Your name</label><input id="bizName" data-keep>
+      <label for="abn">ABN</label><input id="abn" inputmode="numeric" data-keep>
+      <label for="phone">Phone</label><input id="phone" value="0480 785 681" data-keep>
+      <label for="email">Email</label><input id="email" type="email" data-keep>
+    </div>
+    <div>
+      <h3>Bill to</h3>
+      <label for="billTo">Plan manager or client</label><input id="billTo">
+      <label for="billEmail">Their email</label><input id="billEmail" type="email">
+      <label for="participant">Participant name</label><input id="participant">
+      <label for="ndis">NDIS number</label><input id="ndis" inputmode="numeric">
+    </div>
+    <div>
+      <h3>Invoice</h3>
+      <label for="invNo">Invoice number</label><input id="invNo">
+      <label for="invDate">Invoice date</label><input id="invDate" type="date">
+      <label for="due">Due date</label><input id="due" type="date">
+    </div>
+  </div>
+
+  <h3>Services</h3>
+  <div id="lines"></div>
+  <button class="rm" id="add" type="button">+ Add another visit</button>
+
+  <div class="total"><span>Total (GST-free)</span><b id="total">$0.00</b></div>
+
+  <div class="cols">
+    <div>
+      <h3>Pay to</h3>
+      <label for="accName">Account name</label><input id="accName" data-keep>
+      <label for="bsb">BSB</label><input id="bsb" inputmode="numeric" data-keep>
+      <label for="acc">Account number</label><input id="acc" inputmode="numeric" data-keep>
+    </div>
+    <div>
+      <h3>Notes</h3>
+      <label for="notes">Anything else</label><textarea id="notes" rows="4">Thank you! Supports delivered under the participant's NDIS plan and service agreement.</textarea>
+    </div>
+  </div>
+  <p class="note">These supports are GST-free NDIS supplies. Times shown are actual start and finish times for each visit.</p>
+</div>
+
+<div class="bar">
+  <button class="btn" id="pdf" type="button">Save as PDF</button>
+  <button class="btn alt" id="next" type="button">Start next invoice</button>
+  <button class="btn ghost" id="clear" type="button">Clear everything</button>
+</div>
+
+<script>
+{
+const ITEMS=[["01_020_0120_1_1","House cleaning and other household activities",64.59],["01_019_0120_1_1","House or yard maintenance",63.42],["","Other (type below)",0]];
+const $=id=>document.getElementById(id),linesEl=$('lines');
+const store={get(k){try{return JSON.parse(localStorage.getItem('hhc_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('hhc_'+k,JSON.stringify(v))}catch(e){}}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const plus=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const money=n=>'$'+n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function addLine(v={}){
+  const el=document.createElement('div');el.className='line';
+  el.innerHTML=`<div><label>Date</label><input type="date" class="d"></div>
+  <div><label>Start</label><input type="time" class="s"></div>
+  <div><label>Finish</label><input type="time" class="f"></div>
+  <div><label>Hours</label><input type="number" step="0.25" min="0" class="h" inputmode="decimal"></div>
+  <div class="wide"><label>Support</label><select class="it">${ITEMS.map((x,i)=>`<option value="${i}">${x[1]}${x[0]?' ('+x[0]+')':''}</option>`).join('')}</select></div>
+  <div class="wide"><label>What was done</label><input class="desc" placeholder="e.g. Kitchen, bathroom, floors, laundry"></div>
+  <div><label>Item number</label><input class="code"></div>
+  <div><label>Rate per hour</label><input type="number" step="0.01" min="0" class="r" inputmode="decimal"></div>
+  <div><label>Amount</label><div class="amt">$0.00</div></div>
+  <div><button class="rm" type="button">Remove</button></div>`;
+  const q=c=>el.querySelector(c);
+  q('.d').value=v.d||today();q('.s').value=v.s||'';q('.f').value=v.f||'';q('.h').value=v.h||'';
+  q('.it').value=v.it??'0';q('.desc').value=v.desc||'';
+  q('.code').value=v.code??ITEMS[+q('.it').value][0];q('.r').value=v.r??ITEMS[+q('.it').value][2];
+  q('.it').addEventListener('change',()=>{const x=ITEMS[+q('.it').value];q('.code').value=x[0];q('.r').value=x[2]||'';calc()});
+  const fromTimes=()=>{const s=q('.s').value,f=q('.f').value;if(s&&f){let m=(+f.slice(0,2)*60+ +f.slice(3))-(+s.slice(0,2)*60+ +s.slice(3));if(m<0)m+=1440;q('.h').value=(Math.round(m/15)/4).toString()}calc()};
+  q('.s').addEventListener('change',fromTimes);q('.f').addEventListener('change',fromTimes);
+  q('.rm').addEventListener('click',()=>{el.remove();calc()});
+  linesEl.appendChild(el);calc();
+}
+function rows(){return[...linesEl.children].map(el=>{const q=c=>el.querySelector(c);return{d:q('.d').value,s:q('.s').value,f:q('.f').value,h:q('.h').value,it:q('.it').value,desc:q('.desc').value,code:q('.code').value,r:q('.r').value,el}})}
+function calc(){let t=0;rows().forEach(x=>{const a=(parseFloat(x.h)||0)*(parseFloat(x.r)||0);t+=a;x.el.querySelector('.amt').textContent=money(a)});$('total').textContent=money(t);save()}
+const fields=['bizName','abn','phone','email','billTo','billEmail','participant','ndis','invNo','invDate','due','accName','bsb','acc','notes'];
+function save(){const o={};fields.forEach(f=>o[f]=$(f).value);o.lines=rows().map(({el,...r})=>r);store.set('draft',o);const k={};document.querySelectorAll('[data-keep]').forEach(e=>k[e.id]=e.value);store.set('keep',k)}
+function load(){
+  const k=store.get('keep')||{};Object.entries(k).forEach(([id,v])=>{if($(id)&&v)$(id).value=v});
+  const d=store.get('draft');
+  if(d){fields.forEach(f=>{if(d[f]!=null&&d[f]!=='')$(f).value=d[f]});(d.lines&&d.lines.length?d.lines:[{}]).forEach(addLine)}
+  else{$('invNo').value='HHC-'+String(store.get('nextNo')||1).padStart(4,'0');$('invDate').value=today();$('due').value=plus(today(),14);addLine()}
+}
+document.addEventListener('input',e=>{if(e.target.closest('.line')&&e.target.matches('.h,.r'))calc();else save()});
+$('add').addEventListener('click',()=>{const last=rows().pop();addLine(last?{it:last.it,code:last.code,r:last.r,desc:last.desc}:{})});
+$('pdf').addEventListener('click',()=>{save();window.print()});
+$('next').addEventListener('click',()=>{const m=String($('invNo').value).match(/(\d+)$/);const n=m?+m[1]+1:(store.get('nextNo')||1)+1;store.set('nextNo',n);
+  ['billTo','billEmail','participant','ndis'].forEach(f=>{});$('invNo').value='HHC-'+String(n).padStart(4,'0');$('invDate').value=today();$('due').value=plus(today(),14);
+  const last=rows().pop();linesEl.innerHTML='';addLine(last?{it:last.it,code:last.code,r:last.r,desc:last.desc}:{});save()});
+$('clear').addEventListener('click',()=>{try{localStorage.removeItem('hhc_draft')}catch(e){}['billTo','billEmail','participant','ndis'].forEach(f=>$(f).value='');linesEl.innerHTML='';$('invNo').value='HHC-'+String(store.get('nextNo')||1).padStart(4,'0');$('invDate').value=today();$('due').value=plus(today(),14);addLine()});
+load();
+}
+</script>
+</body>
+</html>
