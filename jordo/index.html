@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-3JEVDcx75vGADnVSJR2ga58P2g4cPck0p+pYx1e6JQQ='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Jordo's invoice maker</title>
+<style>
+:root{--bg:#f4efe6;--ink:#1d3338;--soft:#56696d;--deep:#0E4F57;--gold:#D9BE85;--line:#ddd5c6;--bad:#a33a1c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2{color:var(--deep);margin:0;line-height:1.2}
+h1{font-size:26px}h2{font-size:19px;margin-bottom:6px}
+#app{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+#app p{margin:6px 0 0;color:var(--soft)}
+.card{background:#fff;border-radius:14px;padding:18px 16px;margin-top:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:0 12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--soft);margin:10px 0 3px}
+input,select,textarea{width:100%;min-height:46px;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--deep);border-color:var(--deep)}
+.line{border-top:1px solid var(--line);padding:8px 0 4px}
+.line:first-child{border-top:0;padding-top:0}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.foot b{font-size:18px;color:var(--deep)}
+button{font:inherit;font-weight:700;cursor:pointer;min-height:48px;border-radius:10px;border:2px solid var(--deep);padding:0 18px;background:#fff;color:var(--deep)}
+button.main{background:var(--deep);color:#fff}
+button.link{border:0;background:none;padding:0;color:var(--bad)}
+.sum{display:flex;justify-content:space-between;padding:4px 0}
+.sum.big{font-size:22px;font-weight:700;color:var(--deep);border-top:2px solid var(--gold);margin-top:6px;padding-top:10px}
+.acts{display:grid;gap:10px;margin-top:16px}
+#msg{color:var(--bad);font-weight:600}
+#msg:empty{display:none}
+#paper{display:none}
+@page{size:A4;margin:16mm}
+@media print{
+  body{background:#fff;font-size:11pt;color:#1d3338}
+  #app{display:none}#paper{display:block}
+  .top{display:flex;justify-content:space-between;gap:20px;border-bottom:3px solid var(--deep);padding-bottom:12px}
+  .top h1{font-size:22pt}.top .r{text-align:right}.top .kind{font-size:18pt;font-weight:700;color:var(--deep)}
+  .pair{display:flex;gap:30px;margin:18px 0}.pair>div{flex:1}
+  .pair h2,.pay h2{font-size:12pt;margin-bottom:3px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;color:var(--deep);border-bottom:1.5px solid var(--deep);padding:6px 8px 6px 0}
+  td{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;vertical-align:top;overflow-wrap:anywhere}
+  th.n,td.n{text-align:right;padding-right:0;white-space:nowrap}
+  td:first-child,td:nth-child(3){white-space:nowrap}
+  tr{break-inside:avoid}
+  .tot{margin:12px 0 0 auto;width:75mm;break-inside:avoid}
+  .pay{margin-top:22px;break-inside:avoid}
+  .ln{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>Jordo's invoice maker</h1>
+  <p>Add your days, tap Save as PDF, then send it to Luke. Your details stay on this phone only.</p>
+
+  <div class="card">
+    <h2>Your days</h2>
+    <div id="lines"></div>
+    <button id="add" type="button">Add another day</button>
+  </div>
+
+  <div class="card">
+    <h2>Total</h2>
+    <div id="sums"></div>
+  </div>
+
+  <div class="card">
+    <h2>Your details</h2>
+    <p>Fill these in once and they'll be remembered.</p>
+    <label for="name">Full name or business name</label><input id="name" autocomplete="name">
+    <label for="abn">ABN</label><input id="abn" inputmode="numeric" autocomplete="off">
+    <div class="two">
+      <div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email"></div>
+    </div>
+    <label for="rate">Day rate ($)</label><input id="rate" type="number" min="0" step="0.01" inputmode="decimal">
+    <label for="gst">Are you registered for GST?</label>
+    <select id="gst"><option value="no">No</option><option value="add">Yes, add 10% on top of my rate</option><option value="inc">Yes, my rate already includes it</option></select>
+    <label for="accName">Bank account name</label><input id="accName" autocomplete="off">
+    <div class="two">
+      <div><label for="bsb">BSB</label><input id="bsb" inputmode="numeric" autocomplete="off"></div>
+      <div><label for="acc">Account number</label><input id="acc" inputmode="numeric" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Invoice</h2>
+    <label for="no">Invoice number</label><input id="no" autocomplete="off">
+    <div class="two">
+      <div><label for="date">Invoice date</label><input id="date" type="date"></div>
+      <div><label for="due">Due date</label><input id="due" type="date"></div>
+    </div>
+    <label for="notes">Notes (optional)</label><textarea id="notes" rows="2"></textarea>
+    <p>Billed to Lukewarm Pools &amp; Outdoor Living, ABN 96 875 541 013.</p>
+  </div>
+
+  <div class="acts">
+    <div id="msg" role="alert"></div>
+    <button class="main" id="pdf" type="button">Save as PDF</button>
+    <button id="next" type="button">Start next invoice</button>
+  </div>
+  <p>Send the PDF to luke@lukewarmpools.com.au. If Save as PDF does nothing, open this page in Safari or Chrome.</p>
+</div>
+<div id="paper"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id),L=$('lines');
+const store={get(k){try{return JSON.parse(localStorage.getItem('jordo_'+k))}catch(e){return null}},set(k,v){try{localStorage.setItem('jordo_'+k,JSON.stringify(v))}catch(e){}}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>iso(new Date());
+const plus=(s,n)=>{const d=new Date(s+'T00:00');d.setDate(d.getDate()+n);return iso(d)};
+const show=s=>s?s.split('-').reverse().join('/'):'';
+const money=c=>'$'+(c/100).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const cents=v=>Math.round((parseFloat(v)||0)*100);
+const digits=v=>v.replace(/\D/g,'');
+const KEEP=['name','abn','phone','email','rate','gst','accName','bsb','acc'],DRAFT=['no','date','due','notes'];
+const abnOk=v=>{const d=digits(v);if(d.length!==11)return false;const w=[10,1,3,5,7,9,11,13,15,17,19];return[...d].reduce((t,c,i)=>t+(+c-(i?0:1))*w[i],0)%89===0};
+let uid=0;
+function addLine(v={}){
+  const n=++uid,el=document.createElement('div');el.className='line';
+  el.innerHTML=`<div class="two"><div><label for="d${n}">Date</label><input type="date" class="d" id="d${n}"></div>
+  <div><label for="t${n}">Type</label><select class="t" id="t${n}"><option value="1">Full day</option><option value="0.5">Half day</option><option value="x">Materials or other</option></select></div></div>
+  <label for="j${n}">Job and what you did</label><input class="j" id="j${n}" placeholder="e.g. Bonnells Bay, coping prep">
+  <div class="xb"><label for="x${n}">Amount ($)</label><input class="x" id="x${n}" type="number" min="0" step="0.01" inputmode="decimal"></div>
+  <div class="foot"><button class="link" type="button">Remove</button><b></b></div>`;
+  const q=c=>el.querySelector(c);
+  q('.d').value=v.d||today();q('.t').value=v.t||'1';q('.j').value=v.j||'';q('.x').value=v.x||'';
+  q('.link').addEventListener('click',()=>{el.remove();calc()});
+  L.appendChild(el);calc();
+}
+const rows=()=>[...L.children].map(el=>{const g=c=>el.querySelector(c).value,t=g('.t');return{el,d:g('.d'),t,j:g('.j').trim(),x:g('.x'),c:t==='x'?cents(g('.x')):Math.round(cents($('rate').value)*+t)}});
+function totals(){const s=rows().reduce((a,r)=>a+r.c,0),g=$('gst').value;
+  if(g==='add'){const x=Math.round(s/10);return{sub:s,gst:x,total:s+x}}
+  if(g==='inc'){const x=Math.round(s/11);return{sub:s-x,gst:x,total:s}}
+  return{sub:s,gst:0,total:s}}
+const node=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function sumRows(){const t=totals(),out=[];const r=(a,b,c)=>{const e=node('div',c);e.append(node('span','',a),node('span','',b));out.push(e)};
+  if($('gst').value!=='no'){r('Subtotal',money(t.sub),'sum');r('GST',money(t.gst),'sum')}
+  r('Total',money(t.total),'sum big');return out}
+function calc(){rows().forEach(r=>{r.el.querySelector('.foot b').textContent=money(r.c);r.el.querySelector('.xb').hidden=r.t!=='x'});$('sums').replaceChildren(...sumRows());save()}
+function save(){const k={},d={};KEEP.forEach(f=>k[f]=$(f).value);DRAFT.forEach(f=>d[f]=$(f).value);d.lines=rows().map(({el,c,...r})=>r);store.set('keep',k);store.set('draft',d)}
+function fresh(n){$('no').value='JOR-'+String(n).padStart(4,'0');$('date').value=today();$('due').value=plus(today(),7);$('notes').value='';L.replaceChildren();addLine()}
+function check(){const m=[];
+  if(!$('name').value.trim())m.push('your name');
+  if(!abnOk($('abn').value))m.push('a valid 11 digit ABN');
+  if(rows().some(r=>r.t!=='x')&&!cents($('rate').value))m.push('your day rate');
+  if(!$('accName').value.trim()||digits($('bsb').value).length!==6||!digits($('acc').value))m.push('your bank details (BSB is 6 digits)');
+  if(!$('no').value.trim()||!$('date').value)m.push('an invoice number and date');
+  const rs=rows();if(!rs.length)m.push('at least one day');
+  else if(rs.some(r=>!r.d||!r.j))m.push('a date and job for every line');
+  else if(rs.some(r=>r.t==='x'&&!r.c))m.push('an amount for materials or other');
+  return m}
+function paper(){
+  const P=$('paper'),v=id=>$(id).value.trim(),reg=$('gst').value!=='no',ln=t=>node('div','ln',t);
+  const top=node('div','top'),a=node('div'),b=node('div','r'),ab=digits(v('abn')).replace(/(\d\d)(\d{3})(\d{3})(\d{3})/,'$1 $2 $3 $4');
+  a.append(node('h1','',v('name')),ln('ABN '+ab));if(v('phone'))a.append(ln(v('phone')));if(v('email'))a.append(ln(v('email')));
+  b.append(node('div','kind',reg?'TAX INVOICE':'INVOICE'),ln(v('no')));top.append(a,b);
+  const pair=node('div','pair'),to=node('div'),inf=node('div');
+  to.append(node('h2','','Bill to'),ln('Lukewarm Pools & Outdoor Living'),ln('ABN 96 875 541 013'),ln('luke@lukewarmpools.com.au'));
+  inf.append(node('h2','','Dates'),ln('Invoice date: '+show(v('date'))));if(v('due'))inf.append(ln('Due: '+show(v('due'))));pair.append(to,inf);
+  const tb=node('table'),hd=node('tr');hd.append(node('th','','Date'),node('th','','Job'),node('th','','Type'),node('th','n','Amount'));
+  const th=node('thead'),bd=node('tbody');th.append(hd);
+  rows().sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0).forEach(r=>{const tr=node('tr');tr.append(node('td','',show(r.d)),node('td','',r.j),node('td','',{'1':'Full day','0.5':'Half day',x:'Other'}[r.t]),node('td','n',money(r.c)));bd.append(tr)});
+  tb.append(th,bd);const tot=node('div','tot');tot.append(...sumRows());
+  const pay=node('div','pay'),bs=digits(v('bsb'));pay.append(node('h2','','Pay to'),ln(v('accName')),ln('BSB '+bs.slice(0,3)+'-'+bs.slice(3)),ln('Account '+v('acc')),ln('Reference '+v('no')));
+  P.replaceChildren(top,pair,tb,tot);
+  if($('gst').value==='inc')P.append(ln('Amounts listed include GST.'));
+  if($('gst').value==='add')P.append(ln('Amounts listed are before GST.'));
+  if(!reg)P.append(ln('No GST has been charged.'));
+  P.append(pay);if(v('notes')){const n=node('div','pay');n.append(node('h2','','Notes'),ln(v('notes')));P.append(n)}
+}
+document.addEventListener('input',()=>{$('msg').textContent='';calc()});
+$('add').addEventListener('click',()=>{const l=rows().pop();addLine(l&&l.t!=='x'?{d:l.d?plus(l.d,1):'',j:l.j}:{})});
+$('pdf').addEventListener('click',()=>{const m=check();if(m.length){$('msg').textContent='Still need: '+m.join(', ')+'.';return}
+  save();paper();const t=document.title;document.title='Invoice '+$('no').value.trim()+' '+$('name').value.trim();window.print();setTimeout(()=>document.title=t,1500)});
+$('next').addEventListener('click',()=>{if(!confirm('Start a new invoice? This clears the days on the current one, so save the PDF first.'))return;
+  const m=$('no').value.match(/(\d+)\s*$/);fresh(m?+m[1]+1:1);scrollTo(0,0)});
+const k=store.get('keep')||{},d=store.get('draft');KEEP.forEach(f=>{if(k[f])$(f).value=k[f]});
+if(d&&d.no){DRAFT.forEach(f=>$(f).value=d[f]||'');(d.lines&&d.lines.length?d.lines:[{}]).forEach(addLine)}else fresh(1);
+}
+</script>
+</body>
+</html>
