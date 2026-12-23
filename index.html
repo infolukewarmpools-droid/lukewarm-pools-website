@@ -2,7 +2,7 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Exzg8YVxx84H3WuXx+uHLx14M3SZZz9qVOsb5misRTY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-O3OnEQA8zJ/FnLXwGolAvOXP3UpQqBDdKECWAEzahXw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pool Cleaning, Repairs &amp; Resurfacing, Central Coast NSW | Lukewarm Pools &amp; Outdoor Living</title>
@@ -68,7 +68,18 @@ label.f{display:grid;gap:6px;font-size:15px;color:var(--soft)}input,select,texta
 label.check{display:flex;gap:12px;font-size:15px;color:var(--soft)}label.check input{width:20px;min-height:20px;height:20px;flex:none;margin:2px 0 0}.err{color:#a3321c;font-size:15px}.done{background:var(--sand);padding:18px}.done p{margin-bottom:12px}.done pre{white-space:pre-wrap;font:400 14px/1.5 Inter,sans-serif;background:#fff;padding:12px;margin:0 0 12px;overflow-wrap:anywhere}.acts{display:flex;flex-wrap:wrap;gap:8px}
 footer{background:var(--deep);color:#cfe3e0;padding-block:clamp(56px,7vw,100px) 40px;font-size:16px}footer .g{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}footer .logo{width:min(420px,100%)}footer a{text-decoration:none;display:inline-block;padding:4px 0}footer a:hover{color:#fff}.legal{margin-top:56px;padding-top:20px;border-top:1px solid var(--lined);font-size:14px}
 .bar{display:none}
-@media(max-width:900px){header nav,header .b{display:none}.logo{width:170px}.hero picture,.hero picture img{height:66svh}.hero picture img{object-position:58% 50%;filter:brightness(1.25) saturate(1.1)}.hero::after{background:linear-gradient(180deg,#050b0d80 0,#050b0d00 18%,#050b0d00 40%,#050b0d 65%)}.hero .w{padding-bottom:104px}.hero .row .b{flex:1 1 100%}
+.water{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s;filter:brightness(1.15) saturate(1.08)}.water.in{opacity:1}
+.club .scene{position:relative;perspective:1200px;display:grid;place-items:center;aspect-ratio:16/12}.scene>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.card3{position:relative;width:min(74%,460px);aspect-ratio:1.586;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-14deg) rotateZ(-4deg);will-change:transform}
+.card3::before{content:"";position:absolute;inset:8% 2% -14%;background:#021a1e;filter:blur(30px);opacity:.75;transform:translateZ(-70px)}
+.card3 i{position:absolute;inset:0;border-radius:18px;background:linear-gradient(120deg,#8a6d33,#f3dfae 45%,#a98545 70%,#e9cf95)}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;padding:9% 8%;display:flex;flex-direction:column;justify-content:space-between;color:#f1dcaa;background:radial-gradient(120% 140% at 15% 0,#17636c,#0a3a41 48%,#052126);box-shadow:inset 0 0 0 1.5px #e9cf95}
+.face::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 92% 112%,#d9be8533 0 1px,#d9be8500 1px 13px)}
+.face::after{content:"";position:absolute;inset:-20%;background:linear-gradient(112deg,#fff0 calc(var(--s,50%) - 24%),#fff6dc4d var(--s,50%),#fff0 calc(var(--s,50%) + 24%));mix-blend-mode:screen}
+.face img{width:62%;height:auto;position:relative}.face p{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:clamp(12px,1.2vw,16px);color:#f1dcaa}.face b{font-weight:500}
+.strip{padding-block:26px 40px}.strip figure{box-shadow:0 30px 50px -28px #07272cb0;will-change:transform}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.pair img,.luke .ph img,.out .ph img{animation:par linear both;animation-timeline:view()}@keyframes par{from{transform:scale(1.18) translateY(-6%)}to{transform:scale(1.18) translateY(6%)}}}}
+@media(max-width:900px){.face p{font-size:11px}.face span,.face b{white-space:nowrap}.card3{width:84%}.water{height:66svh;filter:brightness(1.25) saturate(1.1)}header nav,header .b{display:none}.logo{width:170px}.hero picture,.hero picture img{height:66svh}.hero picture img{object-position:58% 50%;filter:brightness(1.25) saturate(1.1)}.hero::after{background:linear-gradient(180deg,#050b0d80 0,#050b0d00 18%,#050b0d00 40%,#050b0d 65%)}.hero .w{padding-bottom:104px}.hero .row .b{flex:1 1 100%}
 .facts ul{grid-template-columns:1fr 1fr}.club .top,.club .duo,.luke,.two,.why li{grid-template-columns:minmax(0,1fr)}.club .duo{gap:0}.svc .g,.pay .g{grid-template-columns:minmax(0,1fr);gap:30px}.pay .g{gap:0}.luke .ph{min-height:0;aspect-ratio:1/1.05}.out .g{grid-template-columns:minmax(0,1fr);grid-template-rows:none;height:auto}.out .g>:first-child{grid-row:auto;aspect-ratio:4/5}
 footer{padding-bottom:110px}footer .g{grid-template-columns:minmax(0,1fr)}
 .bar{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;inset:auto 0 0;z-index:9;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--night)}.bar .b{min-height:48px;padding:0 10px}.bar .ln{color:var(--cream)}}
@@ -84,7 +95,7 @@ footer{padding-bottom:110px}footer .g{grid-template-columns:minmax(0,1fr)}
 <div class="w"><h1>Just right every time.</h1><p>Pool care, repairs and new interiors from one local crew. Central Coast based, Sydney to Newcastle.</p><div class="row"><a class="b lt" href="#book">Book a pool visit</a><a class="b ln" href="club.html">See the Lukewarm Club</a></div></div></section>
 <section class="facts" aria-label="About us"><div class="w"><ul><li><b>14 years in pools</b>Hands on, every job</li><li><b>SPASA member</b>Swimming Pool &amp; Spa Association</li><li><b>$5m public liability</b>Fully insured</li><li><b>No lock-in</b>Month to month</li></ul></div></section>
 <section class="s club" id="plans"><div class="w"><div class="top"><h2>One monthly price, chemicals in it.</h2><p class="lede">The Lukewarm Club looks after your pool every month with normal balancing chemicals and GST already included. You don't pay a cent until we've seen your pool.</p></div>
-<div class="duo"><div class="ph big"><img src="assets/hd/lagoon-2000.webp" srcset="assets/hd/lagoon-800.webp 800w, assets/hd/lagoon-2000.webp 2000w" sizes="(max-width:900px) 100vw, 55vw" alt="Clear blue pool water in the sun" loading="lazy"></div>
+<div class="duo"><div class="scene big"><img src="assets/hd/lagoon-2000.webp" srcset="assets/hd/lagoon-800.webp 800w, assets/hd/lagoon-2000.webp 2000w" sizes="(max-width:900px) 100vw, 55vw" alt="Clear blue pool water in the sun" loading="lazy"><div class="card3" role="img" aria-label="Lukewarm Club membership card"><i style="transform:translateZ(-1px)"></i><i style="transform:translateZ(-2px)"></i><i style="transform:translateZ(-3px)"></i><i style="transform:translateZ(-4px)"></i><i style="transform:translateZ(-5px)"></i><i style="transform:translateZ(-6px)"></i><i style="transform:translateZ(-7px)"></i><div class="face"><img src="assets/hd/logo.png" alt="" width="900" height="210"><p><b>The Lukewarm Club</b><span>Just right every time</span></p></div></div></div>
 <div class="tiers"><ul><li><div><h3>Club Balance</h3><span>A visit every month</span></div><b>$149<small> /mo</small></b></li><li><div><h3>Club Flow</h3><span>A visit every fortnight</span></div><b>$279<small> /mo</small></b></li><li><div><h3>Set &amp; Forget</h3><span>Fortnightly, plus a yard tidy</span></div><b>$349<small> /mo</small></b></li></ul>
 <p class="fine">Salt, green-pool recovery and parts are extra, and you'll always get the price first.</p><a class="b" href="club.html">Join the Club</a></div></div></div></section>
 <section class="s dark why"><div class="w"><h2>Pool care that stays predictable.</h2><ul>
@@ -197,6 +208,50 @@ form.addEventListener("submit",async e=>{
   done.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
 });
 document.getElementById("b-copy").addEventListener("click",e=>copyText(document.getElementById("b-text").textContent,e.currentTarget));
+
+/* 3D touches: moving water in the hero photo, tilting Club card, gallery depth. No libraries. */
+(()=>{try{
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const strip=document.querySelector(".strip"),figs=[...strip.children];
+if(!calm){let q=0;const flow=()=>{q=0;const m=strip.getBoundingClientRect(),c=m.left+m.width/2;figs.map(f=>clamp((m.left+f.offsetLeft-strip.offsetLeft-strip.scrollLeft+f.offsetWidth/2-c)/m.width,-1,1)).forEach((d,i)=>{figs[i].style.transform="perspective(1100px) rotateY("+(-34*d).toFixed(2)+"deg) translateZ("+(-130*Math.abs(d)).toFixed(1)+"px)"})};
+const ask=()=>{q=q||requestAnimationFrame(flow)};strip.addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);flow()}
+const card=document.querySelector(".card3"),scene=document.querySelector(".scene");
+let on=false,tx=0,ty=0,x=0,y=0,held=0;
+if(!calm){new IntersectionObserver(e=>{const w=on;on=e[0].isIntersecting;if(on&&!w)requestAnimationFrame(tilt)}).observe(scene);
+scene.addEventListener("pointermove",e=>{const r=scene.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;held=performance.now()},{passive:true})}
+function tilt(t){if(!on)return;if(t-held>1800){tx=Math.sin(t/1500)*.75;ty=Math.cos(t/1900)*.5}x+=(tx-x)*.07;y+=(ty-y)*.07;card.style.transform="rotateX("+(10-y*14).toFixed(2)+"deg) rotateY("+(x*24).toFixed(2)+"deg) rotateZ(-4deg)";card.style.setProperty("--s",(50+x*60).toFixed(1)+"%");requestAnimationFrame(tilt)}
+if(calm)return;
+const hero=document.querySelector(".hero"),cv=document.createElement("canvas"),gl=cv.getContext("webgl",{alpha:false,antialias:false,powerPreference:"low-power"});if(!gl)return;
+const V="attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}",F=`precision highp float;
+uniform sampler2D im;uniform vec2 res,pos,look;uniform vec3 rip[4];uniform float t,ia;
+float e(vec2 p,vec2 a,vec2 b){vec2 d=normalize(b-a);return d.x*(p.y-a.y)-d.y*(p.x-a.x);}
+float pool(vec2 p){float m=e(p,vec2(.281,.38),vec2(.47,.356));m=min(m,e(p,vec2(.47,.356),vec2(.935,.61)));m=min(m,e(p,vec2(.935,.61),vec2(.53,1.)));m=min(m,e(p,vec2(.37,1.),vec2(.281,.38)));return smoothstep(.002,.035,m);}
+vec2 pl(vec2 u){float d=1./(u.y-.1);return vec2((u.x-.5)*d*3.2,d*2.6);}
+float h(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*sin(p.x+t*.9+sin(p.y*1.3+t*.6)*1.4);p=mat2(.8,.6,-.6,.8)*p*1.75;a*=.55;}return s;}
+float wave(vec2 p){float s=h(p*2.6)*.5;for(int i=0;i<4;i++){float g=t-rip[i].z;if(g>0.&&g<5.){float r=distance(p,rip[i].xy);s+=sin(r*16.-g*9.)*exp(-g*.9)*exp(-abs(r-g*.55)*4.)*.85;}}return s;}
+float net(vec2 p){float c=0.;vec2 q=p;for(int i=0;i<3;i++){q+=vec2(sin(q.y*1.7+t*.55),cos(q.x*1.6-t*.45))*.6;c+=1.-abs(sin(q.x+q.y));}return pow(c/3.,5.);}
+void main(){vec2 s=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y)/res;float ra=res.x/res.y;vec2 k=ra>ia?vec2(1.,ia/ra):vec2(ra/ia,1.);k*=.95;
+vec2 u=(1.-k)*pos+s*k;float dep=smoothstep(.15,1.,u.y);u+=look*(dep-.35)*.028;
+float m=pool(u);vec3 c;if(m>0.){vec2 p=pl(u);float d=.04,w=wave(p);vec2 g=vec2(wave(p+vec2(d,0.))-w,wave(p+vec2(0.,d))-w)/d;
+float near=.35+dep;vec2 o=vec2(g.x,-g.y)*.0042*near*m;c=texture2D(im,u+o).rgb;float l=dot(c,vec3(.33));
+c*=1.+m*(clamp(g.x*.10+g.y*.08,-.22,.3)+net(p*3.)*.75*near);c+=m*vec3(.75,1.,.95)*pow(clamp(g.x*.22+g.y*.2,0.,1.),4.)*l*1.6;}
+else c=texture2D(im,u).rgb;gl_FragColor=vec4(c,1.);}`;
+const P=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,V],[gl.FRAGMENT_SHADER,F]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);gl.attachShader(P,o)}
+gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,"a");gl.linkProgram(P);gl.useProgram(P);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(P,n),u={};["res","pos","look","rip","t","ia"].forEach(n=>u[n]=U(n));
+const small=innerWidth<=900,rip=new Float32Array(12).fill(-99);let n=0,seen=true,run=false,lx=0,ly=0,gx=0,gy=0,next=1.5,last=0,W=0,H=0,ia=1.48,dead=false;
+const size=()=>{const d=Math.min(devicePixelRatio||1,small?1.6:1.5);W=cv.width=Math.max(1,Math.round(cv.clientWidth*d));H=cv.height=Math.max(1,Math.round(cv.clientHeight*d));gl.viewport(0,0,W,H)};
+const spot=()=>small?[.58,.5]:[.6,.6];
+const drop=(X,Y)=>{const p=spot(),ra=W/H,kx=(ra>ia?1:ra/ia)*.95,ky=(ra>ia?ia/ra:1)*.95,a=(1-kx)*p[0]+X*kx,b=(1-ky)*p[1]+Y*ky;if(b<.36)return;const d=1/(b-.1);rip.set([(a-.5)*d*3.2,d*2.6,last],n*3);n=(n+1)%4};
+const draw=ms=>{run=false;if(!seen||dead||document.hidden)return;last=ms/1000;if(last>next){drop(.35+Math.random()*.4,.5+Math.random()*.35);next=last+3+Math.random()*2}
+lx+=(gx+Math.sin(last*.25)*.35-lx)*.04;ly+=(gy-ly)*.04;const p=spot();gl.uniform2f(u.res,W,H);gl.uniform2f(u.pos,p[0],p[1]);gl.uniform2f(u.look,lx,ly);gl.uniform3fv(u.rip,rip);gl.uniform1f(u.t,last);gl.uniform1f(u.ia,ia);gl.drawArrays(gl.TRIANGLES,0,3);go()};
+const go=()=>{if(!run){run=true;requestAnimationFrame(draw)}};
+fetch("assets/hd/night-"+(!small&&innerWidth*devicePixelRatio>2100&&gl.getParameter(gl.MAX_TEXTURE_SIZE)>=4096?3840:1920)+".webp").then(r=>r.blob()).then(createImageBitmap).then(b=>{ia=b.width/b.height;gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,b);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+cv.className="water";cv.setAttribute("aria-hidden","true");hero.querySelector("picture").after(cv);size();new ResizeObserver(()=>{size();go()}).observe(cv);
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;if(seen)go()}).observe(hero);document.addEventListener("visibilitychange",go);cv.addEventListener("webglcontextlost",()=>{dead=true;cv.remove()});go();requestAnimationFrame(()=>cv.classList.add("in"))}).catch(()=>{});
+let lp=0;hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();gx=(e.clientX/innerWidth*2-1);gy=(e.clientY/innerHeight*2-1);if(last-lp>.35){lp=last;drop((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)}},{passive:true});
+hero.addEventListener("pointerdown",e=>{const r=cv.getBoundingClientRect();drop((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)},{passive:true});
+}catch(e){}})();
 </script>
 </body>
 </html>
