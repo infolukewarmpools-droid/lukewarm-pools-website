@@ -34,15 +34,13 @@ Sydney to Newcastle, NSW: Sydney, Northern Beaches, Hills District, Hornsby, Cen
 - Phone or text: 0411 933 189
 - Email: luke@lukewarmpools.com.au
 - Instagram: @lukewarmpoolsaus (https://instagram.com/lukewarmpoolsaus)
-- Book online: https://lukewarmpools.com.au/#book
+- Book online: https://lukewarmpools.com.au/book.html
 - ABN 96 875 541 013, GST registered
 
 ## Key pages
-- Services: https://lukewarmpools.com.au/#services
-- Pool care plans and prices: https://lukewarmpools.com.au/#plans
-- Referral program: https://lukewarmpools.com.au/#refer
-- Service area: https://lukewarmpools.com.au/#area
-- FAQ: https://lukewarmpools.com.au/#faq
-- Book a visit: https://lukewarmpools.com.au/#book
+- Services: https://lukewarmpools.com.au/services.html
+- Book a visit: https://lukewarmpools.com.au/book.html
 - Strata pools: https://lukewarmpools.com.au/strata.html
 - The Lukewarm Club (monthly pool membership, chemicals included, from $169 a month): https://lukewarmpools.com.au/club.html
+- Pool shop: https://lukewarmpools.com.au/shop.html
+- About: https://lukewarmpools.com.au/about.html
