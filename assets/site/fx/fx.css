@@ -1,0 +1,53 @@
+/* Logo reveal */
+.fxIntro{display:none}
+.fxIntroOn .fxIntro{display:grid;place-items:center;position:fixed;inset:0 0 -12vh;z-index:1900;background:#0e4f57;pointer-events:none;animation:fxAway .6s 1.8s cubic-bezier(.7,0,.3,1) forwards;-webkit-mask:radial-gradient(60vw 12vh at 25% 100%,#0000 98%,#000) ;mask:radial-gradient(60vw 12vh at 25% 100%,#0000 98%,#000)}
+.fxLogo{position:relative;width:min(76vw,620px);aspect-ratio:900/210;margin-bottom:12vh}
+.fxLogo img{position:absolute;inset:0;width:100%;height:100%}
+.fxLogo .d{clip-path:inset(-2% 46.4% 27% 41%);animation:fxDrop .5s cubic-bezier(.5,0,.9,.5) both}
+.fxLogo .l{animation:fxL .65s .5s cubic-bezier(.2,.8,.2,1) both}
+.fxLogo .r{animation:fxR .65s .5s cubic-bezier(.2,.8,.2,1) both}
+.fxLogo .t{clip-path:inset(80% 0 0 0);animation:fxT .5s .95s ease-out both}
+.fxLogo b{position:absolute;left:47.2%;top:68%;width:30%;aspect-ratio:3.4;margin:-4% 0 0 -15%;border:1.5px solid #7fcfc9;border-radius:50%;animation:fxRing .9s .48s ease-out both}
+.fxLogo b+b{animation-delay:.62s}
+@keyframes fxDrop{from{transform:translateY(-55vh)}}
+@keyframes fxL{from{clip-path:inset(0 59% 27% 41%)}to{clip-path:inset(0 59% 27% 0)}}
+@keyframes fxR{from{clip-path:inset(0 46.4% 27% 53.6%)}to{clip-path:inset(0 0 27% 53.6%)}}
+@keyframes fxT{from{opacity:0;transform:translateY(12%)}}
+@keyframes fxRing{from{transform:scale(.1);opacity:0}15%{opacity:.9}to{transform:scale(2.6);opacity:0}}
+@keyframes fxAway{to{transform:translateY(-105%)}}
+
+/* Water hero */
+.fxWater{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
+.fxWater.on{opacity:1}
+
+/* Before and after */
+.fxHomeBa{padding:clamp(64px,10vw,130px) 7vw;background:#092d32;display:grid;gap:clamp(28px,6vw,90px);align-items:center}
+.fxHomeBa h2{font-family:var(--font-family-display);font-weight:400;font-size:clamp(54px,7vw,96px);line-height:.95;letter-spacing:-.03em;margin:0 0 20px}
+.fxHomeBa p{font-size:17px;line-height:1.6;color:#b9cbc5;max-width:40ch;margin:0 0 24px}
+.fxHomeBa a{color:#f4f1e9;font-size:17px;font-weight:600;text-underline-offset:6px;text-decoration-color:#7fcfc9}
+.fxBa{--x:50%;position:relative;margin:0;aspect-ratio:4/5;max-height:80svh;width:100%;overflow:hidden;border-radius:14px;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.fxBa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.fxBa .b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.fxBa input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.fxBa i{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#f4f1e9;pointer-events:none}
+.fxBa i::after{content:"";position:absolute;top:50%;left:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#f4f1e9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56' fill='none' stroke='%23092d32' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 20l-8 8 8 8M34 20l8 8-8 8'/%3E%3C/svg%3E");box-shadow:0 4px 18px #0006}
+.fxBa input:focus-visible~i::after{outline:3px solid #d9be85;outline-offset:3px}
+.fxBa span{position:absolute;bottom:14px;padding:8px 14px;border-radius:99px;background:#092d32;color:#f4f1e9;font-size:15px;font-weight:600;pointer-events:none}
+.fxBa .sb{left:14px}.fxBa .sa{right:14px}
+.fxWorkBa{max-width:640px}
+@media(min-width:900px){.fxHomeBa{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* Pump */
+.fxPump h2{margin-bottom:12px}
+.fxPump>p{font-size:1.1rem;line-height:1.6;color:var(--muted-foreground);max-width:56ch;margin:0}
+.fxStage{position:relative;height:min(74svh,620px);margin:18px 0 0;touch-action:pan-y;cursor:grab}
+.fxStage canvas{position:absolute;inset:0;width:100%;height:100%}
+.fxParts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.fxParts button{min-height:46px;padding:0 18px;border-radius:99px;border:1px solid #7fcfc966;background:none;color:var(--foreground);font:600 16px var(--font-family-base);cursor:pointer}
+.fxParts button[aria-pressed=true]{background:#7fcfc9;color:#092d32;border-color:#7fcfc9}
+.fxParts button:focus-visible{outline:3px solid #d9be85;outline-offset:2px}
+.fxSay{min-height:8.6em;max-width:60ch}
+.fxSay h3{font-family:var(--font-family-display);font-weight:400;font-size:1.9rem;line-height:1.1;margin:0 0 8px}
+.fxSay p{font-size:1.1rem;line-height:1.55;color:var(--muted-foreground);margin:0}
+@media(max-width:760px){.fxStage{height:min(50svh,440px);margin-top:8px}.fxParts{gap:7px;margin-bottom:16px}.fxParts button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.fxWater{transition:none}}
